@@ -2,118 +2,137 @@
 <html>
   <head>
     <title>Ace Odds</title>
+    <style>
+      body {
+        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+        font-weight: normal;
+        max-width: 650px;
+        margin: 20px auto;
+        padding: 10px;
+        background: #121212;
+        color: #f0f0f0;
+        letter-spacing: 0.4px;
+      }
+
+      h1, h2, p, span, div, button, strong {
+        font-weight: normal;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #333;
+        margin: 20px 0;
+      }
+
+      button {
+        padding: 6px 10px;
+        margin: 4px 4px 4px 0;
+        background: #242424;
+        color: #f0f0f0;
+        border: 1px solid #555;
+        font-family: inherit;
+        letter-spacing: 0.4px;
+        cursor: pointer;
+      }
+
+      button:hover:not(:disabled) {
+        background: #333;
+      }
+
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .tray {
+        min-height: 35px;
+        padding: 6px;
+        border: 1px solid #444;
+        background: #1a1a1a;
+        margin-top: 6px;
+      }
+    </style>
   </head>
   <body>
     <h1>When is pulling an Ace better than flipping a coin?</h1>
-    <p>A 4-part interactive page that shows how a deck's odds change as cards get pulled out. A coin flip is always 50%, so we use 50% as the line to beat.</p>
+    <p>This explorable shows how a deck of cards keeps track of all of the cards you have already pulled, changing your chances of pulling an Ace or a high or low card as the deck becomes smaller. Slide, deal and bet your way through the math and discover when a deck is better than a coin flip.</p>
 
     <hr>
 
-    <!--Part 1-->>
-    <h2>1. Question: Can pulling lots of non-Aces boost your Ace odds?</h2>
-    <p>A coin has no memory. Even if you flip heads ten times in a row, the next flip is still 50/50.</p>
-    <p>A deck of cards has memory. Every card you pull stays out of the pile. If you pull non-Aces, the total cards left drops while the 4 Aces are still waiting inside—so each remaining card has a bigger share of the Aces.</p>
+    <!-- PART 1 -->
+    <h2>1. Pull Cards and Watch the Odds</h2>
+    <p>Every card you pull stays out of the deck. If you pull non-Aces, fewer cards are left while the 4 Aces stay inside.</p>
 
-    <button id="deal1Btn">Pull 1 card</button>
-    <button id="deal5Btn">Pull 5 cards</button>
+    <button id="pull1Btn">Pull 1 card</button>
+    <button id="pull5Btn">Pull 5 cards</button>
     <button id="reset1Btn">New deck</button>
 
-    <p>Cards left: <span id="p1Left">52</span> | Aces left: <span id="p1Aces">4</span> | Pulled: <span id="p1Dealt">0</span></p>
-    <p>Chance next card is an Ace: <span id="p1Odds">7.7</span>%</p>
+    <p>Cards left: <span id="p1Left">52</span> | Aces left: <span id="p1Aces">4</span> | Pulled: <span id="p1Pulled">0</span></p>
+    <p>Ace chance: <span id="p1Odds">7.7</span>%</p>
 
-    <p>Ace odds bar:</p>
-    <div id="p1AceBar" style="width: 31px; height: 20px; background: black;"></div>
+    <p>Ace bar:</p>
+    <div id="p1Bar" style="width: 31px; height: 20px; background: #f0f0f0;"></div>
     <p>Coin flip bar (50%):</p>
-    <div style="width: 200px; height: 20px; background: gray;"></div>
+    <div style="width: 200px; height: 20px; background: #666;"></div>
 
-    <p id="p1Verdict"><strong>Coin flip has better odds.</strong></p>
-    <p id="p1Goal">Try this: Pull at least <strong>15 cards</strong> and get <strong>0 Aces</strong> so far.</p>
-
-    <p>Pulled cards:</p>
-    <div id="p1Tray"></div>
+    <p id="p1Verdict">Coin flip has better odds.</p>
+    <p id="p1Goal">Goal: Pull 15 cards with 0 Aces.</p>
+    <div id="p1Tray" class="tray"></div>
 
     <hr>
 
-    <!-- Part 2 -->
-    <h2>2. Input: Slide to see how many non-Aces must leave</h2>
-    <p>Instead of waiting on a lucky shuffle, use the slider below to take non-Aces out of the deck one by one.</p>
-    <p>The formula is simply <strong>Aces left &divide; Cards left</strong>. At 44 non-Aces removed, only 8 cards remain and 4 of them are Aces—an exact 50/50 tie. Remove more than 44 non-Aces and pulling an Ace beats a coin flip.</p>
+    <!-- PART 2 -->
+    <h2>2. Slide Non-Aces Out</h2>
+    <p>Use the slider to take non-Aces out of the deck. At 44 non-Aces removed, 8 cards are left (4 Aces), which is 50%.</p>
 
-    <p>Non-Aces taken out: <span id="p2Removed">0</span> / 48</p>
+    <p>Non-Aces removed: <span id="p2Removed">0</span> / 48</p>
     <input type="range" id="p2Slider" min="0" max="48" value="0">
 
-    <p>Cards left: <span id="p2Left">52</span> | Aces left: <span>4</span> | Fraction: <span id="p2Formula">4 / 52</span></p>
-    <p>Ace odds: <span id="p2Odds">7.7</span>%</p>
-
-    <div id="p2AceBar" style="width: 31px; height: 20px; background: black;"></div>
-    <p id="p2Verdict"><strong>Coin flip has better odds.</strong></p>
+    <p>Cards left: <span id="p2Left">52</span> | Ace chance: <span id="p2Odds">7.7</span>%</p>
+    <div id="p2Bar" style="width: 31px; height: 20px; background: #f0f0f0;"></div>
+    <p id="p2Verdict">Coin flip has better odds.</p>
 
     <hr>
 
-    <!--Part 3 -->
-    <h2>3. Two-Card Trap: Pulling two cards isn't just 7.7% + 7.7%</h2>
-    <p>A common trap is adding the two chances together (7.7% + 7.7% = 15.4%). That doesn't work because once you pull the first card, the deck is down to 51 cards instead of 52.</p>
-    <p>An easier way is to find the chance of getting <strong>zero</strong> Aces on both pulls: <strong>48/52 &times; 47/51</strong>. Subtract that from 1 (the whole deck) and you get at least one Ace: <strong>1 - (48/52 &times; 47/51) = 14.9%</strong>.</p>
+    <!-- PART 3 -->
+    <h2>3. Pull Two Cards</h2>
+    <p>Pulling two cards is not 7.7% + 7.7%. The real chance of at least one Ace is 1 - (48/52 &times; 47/51) = 14.9%.</p>
 
-    <button id="p3Deal2Btn">Pull 2 cards</button>
-    <button id="p3Sim100Btn">Test 100 two-card pulls</button>
-    <button id="p3ResetBtn">Reset count</button>
+    <button id="p3Pull2Btn">Pull 2 cards</button>
+    <button id="p3Sim100Btn">Test 100 times</button>
+    <button id="p3ResetBtn">Reset</button>
 
-    <p>Tries: <span id="p3Total">0</span> | Tries with &ge;1 Ace: <span id="p3Hits">0</span></p>
-    <p>Your result: <span id="p3Rate">0.0</span>% | Real math: <strong>14.9%</strong></p>
-
-    <p>Last two cards:</p>
-    <div id="p3Tray"></div>
+    <p>Tries: <span id="p3Total">0</span> | With Ace: <span id="p3Hits">0</span> | Your rate: <span id="p3Rate">0.0</span>%</p>
+    <div id="p3Tray" class="tray"></div>
 
     <hr>
 
-    <!-- Part 4 -->
-    <h2>4. Visualization: Watch what's left and place bets</h2>
-    <p>Every card already pulled stays out of the pile, so the mix of <strong>HIGH (8–A, 28 cards)</strong> and <strong>LOW (2–7, 24 cards)</strong> keeps shifting.</p>
-    <p>Look at how many High and Low cards are left before you bet. If many Low cards have already shown up, the remaining pile has more High cards than usual.</p>
+    <!-- PART 4 -->
+    <h2>4. High or Low Bet</h2>
+    <p>Guess if the next card is HIGH (8–A) or LOW (2–7) using what is left in the deck.</p>
 
-    <p>Chips: <span id="p4Chips">100</span> | High left: <span id="p4HighLeft">28</span> | Low left: <span id="p4LowLeft">24</span></p>
-
-    <p>Bet amount: <span id="p4BetVal">10</span></p>
+    <p>Chips: <span id="p4Chips">100</span> | High left: <span id="p4High">28</span> | Low left: <span id="p4Low">24</span></p>
+    <p>Bet: <span id="p4BetText">10</span></p>
     <input type="range" id="p4BetSlider" min="5" max="100" step="5" value="10">
-    <br><br>
+    <br>
 
-    <button id="p4HighBtn">Bet HIGH (8–A)</button>
-    <button id="p4LowBtn">Bet LOW (2–7)</button>
-    <button id="p4NewShoeBtn">Fresh deck</button>
+    <button id="p4HighBtn">Bet HIGH</button>
+    <button id="p4LowBtn">Bet LOW</button>
+    <button id="p4NewBtn">Fresh deck</button>
 
-    <p id="p4Log">Pick HIGH or LOW to start.</p>
-    <p id="p4Goal">Goal: Hit <strong>150 chips</strong>.</p>
-
-    <p>Cards already seen:</p>
-    <div id="p4Tray"></div>
+    <p id="p4Msg">Pick HIGH or LOW to play.</p>
+    <p id="p4Goal">Goal: Reach 150 chips.</p>
+    <div id="p4Tray" class="tray"></div>
 
     <hr>
 
-    <!-- Part 5 -->
-    <h2>5. Math: Every formula running on this page</h2>
-    <p>Here are the exact equations behind the numbers above, filled in with live values as you play.</p>
-
-    <p><strong>1. Next-card Ace chance (Part 1):</strong><br>
-    Formula: <code>(Aces left &divide; Cards left) &times; 100</code><br>
-    Live: <span id="m1Calc">(4 &divide; 52) &times; 100 = 7.7%</span></p>
-
-    <p><strong>2. Bar width in pixels (Parts 1 &amp; 2):</strong><br>
-    Formula: <code>Odds &times; 4 px</code> (so 50% = 200 px, matching the gray coin-flip bar)<br>
-    Live: <span id="m2Calc">7.7 &times; 4 = 30.8 px</span></p>
-
-    <p><strong>3. Slider deck size &amp; 50/50 crossing (Part 2):</strong><br>
-    Formula: <code>Cards left = 52 - Removed</code>. Since there are 4 Aces, odds hit 50% when <code>Cards left = 8</code> (<code>4 &divide; 8 = 0.5</code>), which means <code>52 - 8 = 44</code> non-Aces removed.<br>
-    Live: <span id="m3Calc">52 - 0 = 52 cards left &rarr; 4 &divide; 52 = 7.7%</span></p>
-
-    <p><strong>4. At least one Ace in 2 cards (Part 3):</strong><br>
-    Formula: <code>1 - ((Non-Aces &divide; Total) &times; ((Non-Aces - 1) &divide; (Total - 1)))</code><br>
-    Fresh deck: <code>1 - (48/52 &times; 47/51) = 1 - 0.8507 = 14.9%</code><br>
-    Your runs: <span id="m4Calc">0 / 0 = 0.0%</span></p>
-
-    <p><strong>5. High vs. Low next-card chance (Part 4):</strong><br>
-    Formula: <code>High chance = High left &divide; Cards left</code> | <code>Low chance = Low left &divide; Cards left</code><br>
-    Live: <span id="m5Calc">HIGH: 28 &divide; 52 = 53.8% | LOW: 24 &divide; 52 = 46.2%</span></p>
+    <!-- PART 5 -->
+    <h2>5. The Math Used</h2>
+    <p>Ace chance: (Aces left &divide; Cards left) &times; 100 &rarr; <span id="m1">(4 &divide; 52) &times; 100 = 7.7%</span></p>
+    <p>Bar width: Odds &times; 4 px (50% = 200 px) &rarr; <span id="m2">7.7 &times; 4 = 30.8 px</span></p>
+    <p>Slider cards left: 52 - Removed &rarr; <span id="m3">52 - 0 = 52 cards</span></p>
+    <p>Two-card Ace math: 1 - (48/52 &times; 47/51) = 14.9% &rarr; <span id="m4">0 / 0 = 0.0%</span></p>
+    <p>High / Low chance: Left &divide; Cards left &rarr; <span id="m5">HIGH: 53.8% | LOW: 46.2%</span></p>
 
     <script>
       const suits = ["♠", "♥", "♦", "♣"];
@@ -121,20 +140,26 @@
 
       function makeDeck() {
         const deck = [];
-        for (const suit of suits) {
-          for (let i = 0; i < ranks.length; i++) {
+        for (let s = 0; s < suits.length; s++) {
+          for (let r = 0; r < ranks.length; r++) {
+            const isRed = suits[s] === "♥" || suits[s] === "♦";
             deck.push({
-              rank: ranks[i],
-              suit: suit,
-              value: i + 1,
-              red: suit === "♥" || suit === "♦"
+              rank: ranks[r],
+              suit: suits[s],
+              value: r + 1,
+              red: isRed
             });
           }
         }
+
+        // Shuffle the deck
         for (let i = deck.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [deck[i], deck[j]] = [deck[j], deck[i]];
+          const temp = deck[i];
+          deck[i] = deck[j];
+          deck[j] = temp;
         }
+
         return deck;
       }
 
@@ -142,115 +167,146 @@
         const box = document.createElement("span");
         box.textContent = card.rank + card.suit;
         box.style.display = "inline-block";
-        box.style.padding = "5px 7px";
+        box.style.padding = "4px 7px";
         box.style.margin = "2px";
-        box.style.border = "1px solid black";
-        box.style.color = card.red ? "red" : "black";
+        box.style.border = "1px solid #222";
         box.style.background = card.rank === "A" ? "yellow" : "white";
+        box.style.fontWeight = "normal";
+        if (card.red) {
+          box.style.color = "red";
+        } else {
+          box.style.color = "black";
+        }
         return box;
       }
 
-      // --- PART 1: Cold Streak Test ---
+      // --- PART 1 ---
       let p1Deck = makeDeck();
-      let p1Dealt = [];
+      let p1Pulled = [];
+      let p1Over = false;
 
-      function updatePart1() {
+      function updateP1() {
         const tray = document.getElementById("p1Tray");
         tray.innerHTML = "";
-        p1Dealt.forEach(c => tray.appendChild(makeCardBox(c)));
+        for (let i = 0; i < p1Pulled.length; i++) {
+          tray.appendChild(makeCardBox(p1Pulled[i]));
+        }
+
+        let acesLeft = 0;
+        for (let i = 0; i < p1Deck.length; i++) {
+          if (p1Deck[i].rank === "A") acesLeft++;
+        }
+
+        let acesDrawn = 0;
+        for (let i = 0; i < p1Pulled.length; i++) {
+          if (p1Pulled[i].rank === "A") acesDrawn++;
+        }
 
         const left = p1Deck.length;
-        const acesLeft = p1Deck.filter(c => c.rank === "A").length;
-        const acesDrawn = p1Dealt.filter(c => c.rank === "A").length;
-        const prob = left > 0 ? (acesLeft / left) * 100 : 0;
+        let odds = 0;
+        if (left > 0) {
+          odds = (acesLeft / left) * 100;
+        }
+
+        if (left === 0 || acesLeft === 0) {
+          p1Over = true;
+        }
+
+        document.getElementById("pull1Btn").disabled = p1Over;
+        document.getElementById("pull5Btn").disabled = p1Over;
 
         document.getElementById("p1Left").textContent = left;
         document.getElementById("p1Aces").textContent = acesLeft;
-        document.getElementById("p1Dealt").textContent = p1Dealt.length;
-        document.getElementById("p1Odds").textContent = prob.toFixed(1);
-        document.getElementById("p1AceBar").style.width = prob * 4 + "px";
+        document.getElementById("p1Pulled").textContent = p1Pulled.length;
+        document.getElementById("p1Odds").textContent = odds.toFixed(1);
+        document.getElementById("p1Bar").style.width = (odds * 4) + "px";
 
         const verdict = document.getElementById("p1Verdict");
-        if (left === 0 || acesLeft === 0) {
-          verdict.innerHTML = "<strong>No Aces left — start a new deck to try again.</strong>";
-        } else if (prob > 50) {
-          verdict.innerHTML = "<strong>Ace has better odds now!</strong> Over 50%.";
-        } else if (prob === 50) {
-          verdict.innerHTML = "<strong>Exact 50/50 tie!</strong>";
+        if (p1Over) {
+          verdict.textContent = "Round over! Click New deck to start again.";
+        } else if (odds > 50) {
+          verdict.textContent = "Ace wins! Over 50%.";
+        } else if (odds === 50) {
+          verdict.textContent = "Exact 50/50 tie!";
         } else {
-          verdict.innerHTML = "<strong>Coin flip has better odds.</strong>";
+          verdict.textContent = "Coin flip has better odds.";
         }
 
-        const goal = document.getElementById("p1Goal");
-        if (p1Dealt.length >= 15 && acesDrawn === 0) {
-          goal.innerHTML = "Nice: <strong>" + p1Dealt.length + " cards pulled with 0 Aces</strong> — Ace odds are now <strong>" + prob.toFixed(1) + "%</strong>.";
+        if (p1Pulled.length >= 15 && acesDrawn === 0) {
+          document.getElementById("p1Goal").textContent =
+            "Goal done! Pulled " + p1Pulled.length + " cards with 0 Aces (" + odds.toFixed(1) + "%).";
         }
 
-        document.getElementById("m1Calc").textContent =
-          "(" + acesLeft + " \u00f7 " + left + ") \u00d7 100 = " + prob.toFixed(1) + "%";
-        document.getElementById("m2Calc").textContent =
-          prob.toFixed(1) + " \u00d7 4 = " + (prob * 4).toFixed(1) + " px";
+        document.getElementById("m1").textContent =
+          "(" + acesLeft + " \u00f7 " + left + ") \u00d7 100 = " + odds.toFixed(1) + "%";
+        document.getElementById("m2").textContent =
+          odds.toFixed(1) + " \u00d7 4 = " + (odds * 4).toFixed(1) + " px";
       }
 
-      function dealPart1(n) {
-        for (let i = 0; i < n && p1Deck.length > 0; i++) {
-          p1Dealt.push(p1Deck.pop());
+      function pullP1(count) {
+        if (p1Over) return;
+        for (let i = 0; i < count; i++) {
+          if (p1Deck.length > 0) {
+            p1Pulled.push(p1Deck.pop());
+          }
         }
-        updatePart1();
+        updateP1();
       }
 
-      document.getElementById("deal1Btn").addEventListener("click", () => dealPart1(1));
-      document.getElementById("deal5Btn").addEventListener("click", () => dealPart1(5));
-      document.getElementById("reset1Btn").addEventListener("click", () => {
+      document.getElementById("pull1Btn").onclick = function () { pullP1(1); };
+      document.getElementById("pull5Btn").onclick = function () { pullP1(5); };
+      document.getElementById("reset1Btn").onclick = function () {
         p1Deck = makeDeck();
-        p1Dealt = [];
-        document.getElementById("p1Goal").innerHTML = "Try this: Pull at least <strong>15 cards</strong> and get <strong>0 Aces</strong> so far.";
-        updatePart1();
-      });
-      updatePart1();
+        p1Pulled = [];
+        p1Over = false;
+        document.getElementById("p1Goal").textContent = "Goal: Pull 15 cards with 0 Aces.";
+        updateP1();
+      };
+      updateP1();
 
-      // --- PART 2: Tipping Point Slider ---
+      // --- PART 2 ---
       const p2Slider = document.getElementById("p2Slider");
 
-      function updatePart2() {
+      function updateP2() {
         const removed = Number(p2Slider.value);
         const left = 52 - removed;
-        const prob = (4 / left) * 100;
+        const odds = (4 / left) * 100;
 
         document.getElementById("p2Removed").textContent = removed;
         document.getElementById("p2Left").textContent = left;
-        document.getElementById("p2Formula").textContent = "4 / " + left;
-        document.getElementById("p2Odds").textContent = prob.toFixed(1);
-        document.getElementById("p2AceBar").style.width = prob * 4 + "px";
+        document.getElementById("p2Odds").textContent = odds.toFixed(1);
+        document.getElementById("p2Bar").style.width = (odds * 4) + "px";
 
         const verdict = document.getElementById("p2Verdict");
         if (removed === 44) {
-          verdict.innerHTML = "<strong>Exact 50/50 tie!</strong> 44 non-Aces gone leaves 4 Aces in 8 cards.";
+          verdict.textContent = "Exact 50/50 tie!";
         } else if (removed > 44) {
-          verdict.innerHTML = "<strong>Ace has better odds now!</strong>";
+          verdict.textContent = "Ace wins!";
         } else {
-          verdict.innerHTML = "<strong>Coin flip has better odds.</strong>";
+          verdict.textContent = "Coin flip has better odds.";
         }
 
-        document.getElementById("m3Calc").textContent =
-          "52 - " + removed + " = " + left + " cards left \u2192 4 \u00f7 " + left + " = " + prob.toFixed(1) + "%";
+        document.getElementById("m3").textContent = "52 - " + removed + " = " + left + " cards";
       }
 
-      p2Slider.addEventListener("input", updatePart2);
-      updatePart2();
+      p2Slider.oninput = updateP2;
+      updateP2();
 
-      // --- PART 3: Two-Card Trap ---
+      // --- PART 3 ---
       let p3Total = 0;
       let p3Hits = 0;
 
-      function runTwoCardHand(showCards) {
-        const d = makeDeck();
-        const c1 = d.pop();
-        const c2 = d.pop();
+      function pullTwo(show) {
+        const tempDeck = makeDeck();
+        const c1 = tempDeck.pop();
+        const c2 = tempDeck.pop();
         p3Total++;
-        if (c1.rank === "A" || c2.rank === "A") p3Hits++;
 
-        if (showCards) {
+        if (c1.rank === "A" || c2.rank === "A") {
+          p3Hits++;
+        }
+
+        if (show) {
           const tray = document.getElementById("p3Tray");
           tray.innerHTML = "";
           tray.appendChild(makeCardBox(c1));
@@ -258,113 +314,146 @@
         }
       }
 
-      function updatePart3() {
-        const rate = p3Total > 0 ? (p3Hits / p3Total) * 100 : 0;
+      function updateP3() {
+        let rate = 0;
+        if (p3Total > 0) {
+          rate = (p3Hits / p3Total) * 100;
+        }
         document.getElementById("p3Total").textContent = p3Total;
         document.getElementById("p3Hits").textContent = p3Hits;
         document.getElementById("p3Rate").textContent = rate.toFixed(1);
-        document.getElementById("m4Calc").textContent =
-          p3Hits + " / " + p3Total + " = " + rate.toFixed(1) + "%";
+        document.getElementById("m4").textContent = p3Hits + " / " + p3Total + " = " + rate.toFixed(1) + "%";
       }
 
-      document.getElementById("p3Deal2Btn").addEventListener("click", () => {
-        runTwoCardHand(true);
-        updatePart3();
-      });
-      document.getElementById("p3Sim100Btn").addEventListener("click", () => {
-        for (let i = 0; i < 99; i++) runTwoCardHand(false);
-        runTwoCardHand(true);
-        updatePart3();
-      });
-      document.getElementById("p3ResetBtn").addEventListener("click", () => {
+      document.getElementById("p3Pull2Btn").onclick = function () {
+        pullTwo(true);
+        updateP3();
+      };
+
+      document.getElementById("p3Sim100Btn").onclick = function () {
+        for (let i = 0; i < 99; i++) {
+          pullTwo(false);
+        }
+        pullTwo(true);
+        updateP3();
+      };
+
+      document.getElementById("p3ResetBtn").onclick = function () {
         p3Total = 0;
         p3Hits = 0;
         document.getElementById("p3Tray").innerHTML = "";
-        updatePart3();
-      });
+        updateP3();
+      };
 
-      // --- PART 4: High-Low Shoe ---
+      // --- PART 4 ---
       let shoe = makeDeck();
       let seen = [];
       let chips = 100;
+      let p4Over = false;
 
       const betSlider = document.getElementById("p4BetSlider");
-      const betVal = document.getElementById("p4BetVal");
-      betSlider.addEventListener("input", () => {
-        betVal.textContent = betSlider.value;
-      });
+      betSlider.oninput = function () {
+        document.getElementById("p4BetText").textContent = betSlider.value;
+      };
 
-      function isHigh(card) {
+      function checkHigh(card) {
         return card.value === 1 || card.value >= 8;
       }
 
-      function updatePart4() {
-        const highLeft = shoe.filter(isHigh).length;
-        const lowLeft = shoe.length - highLeft;
-        const highPct = shoe.length > 0 ? ((highLeft / shoe.length) * 100).toFixed(1) : "0.0";
-        const lowPct = shoe.length > 0 ? ((lowLeft / shoe.length) * 100).toFixed(1) : "0.0";
+      function updateP4() {
+        let highCount = 0;
+        for (let i = 0; i < shoe.length; i++) {
+          if (checkHigh(shoe[i])) highCount++;
+        }
+        const lowCount = shoe.length - highCount;
 
         document.getElementById("p4Chips").textContent = chips;
-        document.getElementById("p4HighLeft").textContent = highLeft;
-        document.getElementById("p4LowLeft").textContent = lowLeft;
-
-        betSlider.max = Math.max(5, chips);
-        if (Number(betSlider.value) > chips) {
-          betSlider.value = Math.max(5, chips);
-          betVal.textContent = betSlider.value;
-        }
+        document.getElementById("p4High").textContent = highCount;
+        document.getElementById("p4Low").textContent = lowCount;
+        document.getElementById("p4HighBtn").disabled = p4Over;
+        document.getElementById("p4LowBtn").disabled = p4Over;
 
         const tray = document.getElementById("p4Tray");
         tray.innerHTML = "";
-        seen.forEach(c => tray.appendChild(makeCardBox(c)));
+        for (let i = 0; i < seen.length; i++) {
+          tray.appendChild(makeCardBox(seen[i]));
+        }
 
         if (chips >= 150) {
-          document.getElementById("p4Goal").innerHTML = "Goal hit: <strong>" + chips + " chips</strong>.";
+          p4Over = true;
+          document.getElementById("p4HighBtn").disabled = true;
+          document.getElementById("p4LowBtn").disabled = true;
+          document.getElementById("p4Goal").textContent = "Goal done! Click Fresh deck to play again.";
         }
 
-        document.getElementById("m5Calc").textContent =
-          "HIGH: " + highLeft + " \u00f7 " + shoe.length + " = " + highPct + "% | LOW: " + lowLeft + " \u00f7 " + shoe.length + " = " + lowPct + "%";
+        let highPct = "0.0";
+        let lowPct = "0.0";
+        if (shoe.length > 0) {
+          highPct = ((highCount / shoe.length) * 100).toFixed(1);
+          lowPct = ((lowCount / shoe.length) * 100).toFixed(1);
+        }
+        document.getElementById("m5").textContent = "HIGH: " + highPct + "% | LOW: " + lowPct + "%";
       }
 
-      function betRound(guessHigh) {
+      function playBet(guessHigh) {
+        if (p4Over) return;
+
         if (chips <= 0) {
-          document.getElementById("p4Log").textContent = "Out of chips — click Fresh deck to reset to 100.";
+          p4Over = true;
+          document.getElementById("p4Msg").textContent = "0 chips left! Click Fresh deck to start again.";
+          updateP4();
           return;
         }
-        if (shoe.length < 6) {
-          shoe = makeDeck();
-          seen = [];
-          document.getElementById("p4Log").textContent = "Almost out of cards — shuffled a fresh deck.";
-          updatePart4();
+        if (shoe.length === 0) {
+          p4Over = true;
+          document.getElementById("p4Msg").textContent = "Deck is empty! Click Fresh deck to start again.";
+          updateP4();
           return;
         }
 
-        const wager = Math.min(chips, Number(betSlider.value));
+        const amount = Math.min(chips, Number(betSlider.value));
         const card = shoe.pop();
         seen.push(card);
-        const actualHigh = isHigh(card);
+        const isHigh = checkHigh(card);
 
-        if (guessHigh === actualHigh) {
-          chips += wager;
-          document.getElementById("p4Log").textContent = "Pulled " + card.rank + card.suit + " (" + (actualHigh ? "HIGH" : "LOW") + ") — +" + wager + " chips.";
+        if (guessHigh === isHigh) {
+          chips = chips + amount;
+          document.getElementById("p4Msg").textContent =
+            "Pulled " + card.rank + card.suit + " (" + (isHigh ? "HIGH" : "LOW") + ") -> +" + amount + " chips";
         } else {
-          chips -= wager;
-          document.getElementById("p4Log").textContent = "Pulled " + card.rank + card.suit + " (" + (actualHigh ? "HIGH" : "LOW") + ") — -" + wager + " chips.";
+          chips = chips - amount;
+          document.getElementById("p4Msg").textContent =
+            "Pulled " + card.rank + card.suit + " (" + (isHigh ? "HIGH" : "LOW") + ") -> -" + amount + " chips";
         }
-        updatePart4();
+
+        if (chips <= 0) {
+          p4Over = true;
+          document.getElementById("p4Msg").textContent =
+            "Pulled " + card.rank + card.suit + " — 0 chips left! Click Fresh deck to start again.";
+        } else if (shoe.length === 0 && chips < 150) {
+          p4Over = true;
+          document.getElementById("p4Msg").textContent =
+            "Deck finished! Click Fresh deck to start again.";
+        }
+
+        updateP4();
       }
 
-      document.getElementById("p4HighBtn").addEventListener("click", () => betRound(true));
-      document.getElementById("p4LowBtn").addEventListener("click", () => betRound(false));
-      document.getElementById("p4NewShoeBtn").addEventListener("click", () => {
+      document.getElementById("p4HighBtn").onclick = function () { playBet(true); };
+      document.getElementById("p4LowBtn").onclick = function () { playBet(false); };
+      document.getElementById("p4NewBtn").onclick = function () {
         shoe = makeDeck();
         seen = [];
-        if (chips <= 0) chips = 100;
-        document.getElementById("p4Log").textContent = "Fresh deck ready.";
-        updatePart4();
-      });
+        chips = 100;
+        p4Over = false;
+        betSlider.value = 10;
+        document.getElementById("p4BetText").textContent = "10";
+        document.getElementById("p4Msg").textContent = "Pick HIGH or LOW to play.";
+        document.getElementById("p4Goal").textContent = "Goal: Reach 150 chips.";
+        updateP4();
+      };
 
-      updatePart4();
+      updateP4();
     </script>
   </body>
 </html>
