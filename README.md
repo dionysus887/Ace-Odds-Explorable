@@ -27,7 +27,7 @@ Every interactive experience is the same in terms of learning trajectory. At the
 I have always loved probability and card games, this thought came to me when I was playing with my friends.
 
 ### AI usage
-I used ai for the math, and since it was my first time doing this on my own it helped me make the card assets and card functions.
+Since it was my first time building an explorable on my own, I used the AI to assist me with the probability formulas, live odds updates, the card drawing helper functions (makeDeck, makeCardBox), and starter layout.
 
 ``` bash
 Its built on just simple HTML, CSS and JavaScript in an index.html file
