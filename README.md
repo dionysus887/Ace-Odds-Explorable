@@ -23,6 +23,12 @@ Every interactive experience is the same in terms of learning trajectory. At the
 - **4. Make a low or high bet:** Enables you to use leftover cards for the edge in betting and conclude it either bust, hit or empty deck until a reshuffle.
 - **5. Used math:** Helps you find out why there are certain bars and counters through calculating it.
 
+## Inspiration
+I have always loved probability and card games, this thought came to me when I was playing with my friends.
+
+### AI usage
+I used ai for the math, and since it was my first time doing this on my own it helped me make the card assets and card functions.
+
 ``` bash
-Its built on js simple HTML, CSS and JavaScript in an index.html file
+Its built on just simple HTML, CSS and JavaScript in an index.html file
 ```
